@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Reveal, SectionTitle } from "./components/UI";
 import ProstateAwareness from "./components/ProstateAwareness";
+import Blog from "./components/Blog";
 
 const BI = ({ name }) => <i className={`bi bi-${name}`} />;
 function useModalBehavior(open, close) {
@@ -1247,18 +1248,21 @@ function CursorAura() {
   }, []);
   return <div className="cursor-aura" aria-hidden="true" />;
 }
+function currentPage() {
+  if (location.hash === "#blog") return "blog";
+  if (location.hash === "#saude-do-homem") return "health";
+  return "home";
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(() =>
-    window.location.hash === "#saude-do-homem" ? "health" : "home",
-  );
+  const [page, setPage] = useState(currentPage);
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1350);
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => {
-    const syncPage = () =>
-      setPage(window.location.hash === "#saude-do-homem" ? "health" : "home");
+    const syncPage = () => setPage(currentPage());
     window.addEventListener("hashchange", syncPage);
     return () => window.removeEventListener("hashchange", syncPage);
   }, []);
@@ -1273,11 +1277,16 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "auto" });
   };
   if (page === "health") return <ProstateAwareness onBack={closeHealth} />;
+  if (page === "blog") return <Blog onBack={closeHealth} />;
   return (
     <>
       <AnimatePresence>{loading && <SiteLoader />}</AnimatePresence>
       <CursorAura />
-      <Navbar onHealth={openHealth} />
+      <Navbar onHealth={openHealth} onBlog={() => {
+        location.hash = "blog";
+        setPage("blog");
+        window.scrollTo(0, 0);
+      }} />
       <main>
         <Hero />
         <IdentityIntro />

@@ -6,11 +6,12 @@ const links = [
   ["Organização", "equipe"],
   ["Como Atuamos", "atuacao"],
   ["Saúde do Homem", "saude-homem"],
+  ["Blog", "blog"],
   ["Jornal", "jornal"],
   ["Avaliação", "avaliacao"],
   ["Contato", "contato"],
 ];
-export default function Navbar({ onHealth }) {
+export default function Navbar({ onHealth, onBlog }) {
   const [open, setOpen] = useState(false),
     [scrolled, setScrolled] = useState(false),
     [active, setActive] = useState("inicio");
@@ -49,6 +50,11 @@ export default function Navbar({ onHealth }) {
     };
   }, [open]);
   const go = (id) => {
+    if (id === "blog") {
+      setOpen(false);
+      onBlog();
+      return;
+    }
     if (id === "saude-homem") {
       setOpen(false);
       onHealth();

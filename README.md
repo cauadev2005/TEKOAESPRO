@@ -25,6 +25,12 @@ Site institucional one-page do projeto TEKOÁ, dedicado à conscientização, ed
 
 O conteúdo é educativo e não substitui avaliação médica.
 
+## Blog e comentários
+
+A página `/#blog` apresenta a publicação sobre SIPAT e SIPATMA e convida o leitor a criar usuário e senha para comentar. O artigo pode ser lido sem cadastro.
+
+As contas e os comentários ficam no `localStorage` desse navegador e endereço. A senha é guardada como hash PBKDF2 com salt. Limpar os dados do site remove os registros locais. Use HTTPS ou localhost para o cadastro e o login.
+
 ## Tecnologias
 
 - React
